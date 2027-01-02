@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1421">
+<title>Garasi Kendaraan — Multi Kendaraan</title>
+<style>
+:root{--bg:#0b1421;--panel:#142235;--panel2:#192b40;--line:#2b4058;--txt:#edf4fc;--muted:#9aacc0;--blue:#55a9ff;--green:#55d6a1;--red:#ff777d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#09111c,#102035);color:var(--txt);font:14px system-ui,Arial}header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1250px)/2));background:#0d1826;position:sticky;top:0;z-index:4}.brand{font-weight:900;font-size:18px}.brand span{color:#ffb94e}.wrap{max-width:1250px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}h1{font-size:25px;margin:3px 0}.muted,.hint{color:var(--muted)}.muted{font-size:12px}.pill{font-size:10px;color:#7de5b9;background:#12392f;border:1px solid #245c49;padding:6px 10px;border-radius:20px}.layout{display:grid;grid-template-columns:300px minmax(300px,1fr);gap:15px}.panel{background:linear-gradient(160deg,#16263a,#101d2d);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 10px 30px #0002}.ph{padding:14px 15px;font-weight:800;display:flex;align-items:center;justify-content:space-between}.pb{padding:0 15px 15px}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;background:#0b1624;border:1px solid #30465f;border-radius:8px;padding:10px;color:var(--txt);font:inherit}.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:#061526;font-weight:800;cursor:pointer}.btn.secondary{background:#253a52;color:#e9f3ff;border:1px solid #3a536e}.btn.danger{background:#512a32;color:#ffb4b7}.btn.small{font-size:11px;padding:7px 9px}.btn.full{width:100%;margin-top:8px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.vehicle-list{display:grid;gap:8px}.vehicle-item{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:#0e1a29;border:1px solid #293e55;color:var(--txt);padding:9px;border-radius:10px;cursor:pointer}.vehicle-item.active{border-color:var(--blue);background:#142b43}.thumb{width:58px;height:46px;border-radius:7px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;padding:3px}.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}.vname{font-weight:800;font-size:12px}.vsub{font-size:10px;color:var(--muted);margin-top:2px}.hero{position:relative;min-height:340px;background:#fff;color:#142235;border:1px solid #dce4ec}.vehicle-picture{height:270px;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;padding:14px}.vehicle-picture img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}.vehicle-picture svg{width:min(90%,560px);height:100%;max-height:245px}.viewer-top{position:absolute;z-index:2;top:12px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center}.tag{background:#e8eef5;color:#26384c;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:900}.hero-bottom{padding:0 18px 16px;display:flex;justify-content:space-between;align-items:end;gap:10px;color:#142235}.km{font-size:31px;font-weight:900}.hint{font-size:10px}.details{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.stat{background:#101d2c;border:1px solid var(--line);border-radius:10px;padding:11px}.stat small{color:var(--muted);font-size:10px}.stat b{display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}.section{margin-top:15px}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.modal.show{display:flex}.modalbox{background:#15263a;border:1px solid #3a5069;border-radius:15px;padding:18px;width:min(500px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:23px;cursor:pointer}.notice{padding:10px;border:1px solid #66502a;background:#302716;color:#ffda91;border-radius:9px;font-size:11px;line-height:1.5;margin:10px 0}.ok{border-color:#285d4c;background:#12352e;color:#9aefcb}.hidden{display:none!important}.authbar{display:flex;align-items:center;gap:8px}.authbar span{font-size:11px;color:var(--muted)}footer{text-align:center;color:#70849a;font-size:10px;padding:22px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{grid-row:1;min-height:380px}#viewer{height:300px}.details{grid-template-columns:repeat(2,1fr)}.left{grid-row:2}header{height:58px}.wrap{padding:14px 11px 30px}h1{font-size:22px}.km{font-size:27px}}
+#loginGate{min-height:calc(100vh - 76px);display:none;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
+#loginGate .gate-card{width:min(440px,100%);padding:30px 22px;border:1px solid var(--line,#334155);border-radius:22px;background:rgba(20,36,55,.96);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#loginGate h1{margin:0 0 10px;font-size:28px}
+#loginGate p{color:#9aacc0;line-height:1.6;margin:0 0 22px}
+#appMain.app-hidden{display:none!important}
+.authbar #authStatus{display:none}
+
+.phase2{margin-top:16px}.phase2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.p2card{background:#101d2c;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.p2card h3{font-size:14px;margin:0 0 8px}.p2list{display:grid;gap:8px}.p2item{border:1px solid #2b4058;border-radius:9px;padding:9px;background:#0d1927}.p2item strong{display:block;font-size:12px}.p2item small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.5}.p2item .actions{display:flex;gap:6px;margin-top:7px}.p2empty{font-size:11px;color:var(--muted);padding:8px 0}.p2toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.p2toolbar select{background:#0b1624;border:1px solid #30465f;border-radius:8px;padding:9px;color:var(--txt)}.due{color:#ffcf82}.safe{color:#8de5b8}.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.status-card{background:#101d2c;border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.status-card b{display:block;font-size:12px;margin-bottom:5px}.status-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45}.status-pill{display:inline-block;margin-top:8px;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900}.st-safe{background:#12392f;color:#8de5b8}.st-warn{background:#49351b;color:#ffcf82}.st-bad{background:#512a32;color:#ff9da3}.st-na{background:#29394b;color:#c0cede}
+@media(max-width:780px){.phase2-grid{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vehicle-picture{height:240px}}
+
+.report-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-checks label,.report-format label{display:flex;align-items:center;gap:8px;background:#0b1624;border:1px solid #30465f;border-radius:8px;padding:9px;font-size:12px}.report-checks input,.report-format input{accent-color:#2585dc}.report-format{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#reportOutput{position:fixed;left:-20000px;top:0;width:794px;background:#fff;color:#13243a;z-index:-1}
+.report-page{width:794px;height:1123px;padding:24px 26px 62px;background:#fff;color:#14243a;font-family:Arial,sans-serif;box-sizing:border-box;position:relative;overflow:hidden}
+.rp-header{height:94px;background:#0c2c61;color:#fff;border-radius:12px;display:flex;align-items:center;padding:14px 22px;gap:16px;margin-bottom:18px;position:relative;overflow:hidden}.rp-header:after{content:"";position:absolute;right:120px;top:-45px;width:220px;height:180px;border:12px solid #1689e8;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(28deg);opacity:.9}.rp-header:before{content:"";position:absolute;right:95px;top:-50px;width:245px;height:190px;border:5px solid #53b8ff;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(28deg);opacity:.95}
+.rp-logo{font-size:42px;border-right:3px solid #fff;padding-right:17px;line-height:1}.rp-brand{font-size:29px;font-weight:800}.rp-tag{font-size:15px;font-style:italic;margin-top:4px}.rp-date{position:relative;z-index:5;margin-left:auto;flex:0 0 190px;text-align:right;font-size:11px;line-height:1.5;white-space:nowrap;padding:4px 6px;border-radius:5px;background:#0c2c61;color:#fff;isolation:isolate}
+.rp-grid{display:grid;grid-template-columns:2.35fr 1fr;gap:10px;margin-bottom:18px;align-items:stretch}.rp-photo{height:280px;min-width:0;border:2px solid #9bb7d7;border-radius:10px;background:#e9edf2;display:flex;align-items:center;justify-content:center;overflow:hidden}.rp-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;background:#e9edf2;flex:0 1 auto}
+.rp-box{border:2px solid #91adce;border-radius:10px;overflow:hidden;min-width:0;background:#fff}.rp-box-title{height:42px;background:#0c2c61;color:white;font-weight:800;padding:11px 13px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-body{padding:11px 12px;font-size:13px}.rp-profile-row{display:grid;grid-template-columns:66px 8px minmax(0,1fr);gap:5px;margin:0 0 12px;line-height:1.25}.rp-status{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:9px 0;font-size:12px}.rp-status small{display:block;font-size:10px;color:#253449;margin-top:2px}.rp-pill{white-space:nowrap;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold}.rp-safe{background:#159447;color:#fff}.rp-warn{background:#f5c323;color:#16243a}.rp-bad{background:#d83939;color:#fff}.rp-na{background:#dce3eb;color:#1c2c40}
+.rp-two{display:grid;grid-template-columns:1.85fr 1fr;gap:12px;margin-bottom:18px}.rp-table{width:100%;border-collapse:collapse;font-size:12px}.rp-table th{background:#c5def8;text-align:left;font-weight:700}.rp-table th,.rp-table td{border:1px solid #9aafc7;padding:6px 8px;vertical-align:middle}.rp-table tr:nth-child(even) td{background:#f7faff}.rp-full{margin-bottom:18px}.rp-reminders{margin-bottom:18px}.rp-bottom{display:grid;grid-template-columns:1.25fr .85fr;gap:10px;margin-bottom:12px}.rp-note{background:#c7e2ff;border-radius:12px;padding:12px;font-size:12px;line-height:1.4}.rp-sign{font-family:cursive;font-size:28px;color:#0c2c61;text-align:center;align-self:center;transform:rotate(-5deg)}.rp-footer{position:absolute;bottom:15px;left:26px;right:26px;display:flex;align-items:center;gap:12px;color:#64748b;font-size:11px;font-weight:bold}.rp-footer:before,.rp-footer:after{content:'';height:2px;background:#8293a7;flex:1}.rp-footer-center{text-align:center;line-height:1.5}.rp-footer-center small{font-weight:normal}.rp-empty{padding:9px;color:#68778a;font-size:12px}.rp-table td{overflow-wrap:anywhere}
+
+@media print{#reportOutput{position:static!important;left:auto!important;top:auto!important;width:auto!important}.report-page{page-break-after:always;break-after:page}}
+</style>
+</head>
+<body>
+<header><div class="brand">⚙ GARASI <span>KENDARAAN</span></div><div class="authbar"><span id="authStatus">Belum terhubung</span><button class="btn secondary small" id="accountBtn" style="display:none">Logout</button></div></header>
+<section id="loginGate">
+  <div class="gate-card">
+    <div style="font-size:34px;margin-bottom:12px">⚙️</div>
+    <h1>GARASI <span style="color:#ffbd59">KENDARAAN</span></h1>
+    <p>Masukkan username untuk membuka garasi kendaraan masing-masing.</p>
+    <div class="field" style="text-align:left"><label for="usernameInput">Username</label><input id="usernameInput" type="text" maxlength="40" placeholder="Contoh: Aekyung" autocomplete="username"></div>
+    <button class="btn full" id="gateLogin">Masuk Garasi</button>
+    <p class="hint" style="margin:12px 0 0;font-size:10px">Data disimpan di Supabase Cloud dan dapat dibuka dari perangkat lain.</p>
+  </div>
+</section>
+<main class="wrap app-hidden" id="appMain">
+<div class="top"><div><div style="color:#63b2ff;font-size:10px;font-weight:900;letter-spacing:1.5px">MULTI-KENDARAAN</div><h1>Garasi Saya</h1><div class="muted">Kelola motor dan mobil dalam satu tempat.</div></div><div class="row" style="flex:0 1 auto"><button class="btn" id="openReport">▤ Cetak / Laporan</button><span class="pill" id="syncPill">● SUPABASE CLOUD</span></div></div>
+<div class="notice" id="cloudNotice">Setiap username memiliki garasi terpisah di Supabase Cloud. Gunakan username yang sama pada perangkat lain untuk membuka garasi yang sama.</div>
+<div class="layout">
+<aside class="panel left"><div class="ph">🚘 Daftar kendaraan <button class="btn small" id="addVehicle">+ Tambah</button></div><div class="pb"><div class="vehicle-list" id="vehicleList"></div><div class="hint" style="margin-top:12px">Pilih kendaraan untuk melihat foto dan profilnya.</div></div></aside>
+<section>
+<div class="panel hero"><div class="viewer-top"><span class="tag">FOTO KENDARAAN</span><button class="btn secondary small" id="updateOdoBtn">Update odometer</button></div><div class="vehicle-picture" id="vehiclePicture"></div><div class="hero-bottom"><div><div class="km" id="odoHero">0 km</div><div class="muted" id="vehicleHero">Belum ada kendaraan</div></div><span class="hint">Foto berlatar putih</span></div></div>
+<div class="details"><div class="stat"><small>JENIS</small><b id="dType">—</b></div><div class="stat"><small>TAHUN</small><b id="dYear">—</b></div><div class="stat"><small>WARNA</small><b id="dColor">—</b></div><div class="stat"><small>NOMOR POLISI</small><b id="dPlate">—</b></div></div>
+<div class="row section"><button class="btn secondary" id="editVehicle">Edit kendaraan</button><button class="btn danger" id="deleteVehicle">Hapus kendaraan</button></div>
+</section></div>
+
+<div class="panel phase2" id="phase2Panel">
+  <div class="ph"><span>🧰 Perawatan & biaya kendaraan</span><button class="btn small" id="addRecord">+ Tambah catatan</button></div>
+  <div class="pb">
+    <div class="p2toolbar" style="margin-bottom:12px">
+      <span class="hint">Catatan untuk kendaraan yang sedang dipilih:</span>
+      <strong id="recordsVehicleName">—</strong>
+    </div>
+    <div class="status-grid" id="statusGrid" aria-live="polite"></div>
+    <div class="phase2-grid">
+      <div class="p2card"><h3>📍 Riwayat odometer</h3><div id="odometerRecords" class="p2list"><div class="p2empty">Belum ada pembaruan odometer.</div></div></div>
+      <div class="p2card"><h3>🔧 Riwayat servis & penggantian oli</h3><div id="serviceRecords" class="p2list"><div class="p2empty">Pilih kendaraan untuk melihat catatan.</div></div></div>
+      <div class="p2card"><h3>📅 Pajak & pengingat</h3><div id="reminderRecords" class="p2list"><div class="p2empty">Belum ada pengingat.</div></div></div>
+      <div class="p2card"><h3>💰 Pengeluaran</h3><div id="expenseSummary" class="p2empty">Belum ada pengeluaran.</div><div id="expenseRecords" class="p2list"></div></div>
+      <div class="p2card"><h3>📄 Dokumen kendaraan</h3><div id="documentRecords" class="p2list"><div class="p2empty">Belum ada dokumen.</div></div></div>
+    </div>
+    <p class="hint" style="margin:12px 0 0">Catatan dan dokumen disimpan di Supabase Cloud berdasarkan username.</p>
+  </div>
+</div>
+<footer>GARASI KENDARAAN • Garasi terpisah berdasarkan username • Supabase Cloud</footer>
+</main>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><b id="modalTitle">Tambah kendaraan</b><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="modal" id="reportModal"><div class="modalbox"><div class="modalhead"><b>🖨️ Buat laporan kendaraan</b><button class="close" id="closeReport">×</button></div>
+<div class="field"><label for="reportScope">Kendaraan</label><select id="reportScope"><option value="active">Kendaraan yang sedang dipilih</option><option value="all">Semua kendaraan</option></select></div>
+<div style="font-weight:800;margin:12px 0 7px">Pilih bagian laporan</div>
+<div class="report-checks">
+<label><input type="checkbox" value="profile" checked> Foto & profil kendaraan</label><label><input type="checkbox" value="service" checked> Riwayat servis & oli</label><label><input type="checkbox" value="odo" checked> Riwayat odometer</label><label><input type="checkbox" value="reminders" checked> Daftar pengingat & jatuh tempo</label><label><input type="checkbox" value="expenses" checked> Riwayat pengeluaran</label><label><input type="checkbox" value="documents" checked> Dokumen kendaraan</label><label><input type="checkbox" value="note" checked> Catatan & pesan penutup</label>
+</div>
+<div style="font-weight:800;margin:14px 0 7px">Format hasil</div><div class="report-format"><label><input type="radio" name="reportFormat" value="pdf" checked> 📄 PDF ukuran A4</label><label><input type="radio" name="reportFormat" value="png"> 🖼️ Gambar PNG</label></div>
+<p class="hint">Desain laporan mengikuti contoh pilihan: foto landscape besar, profil kendaraan, tabel ringkas, dan watermark footer.</p><button class="btn full" id="generateReport">Buat laporan</button></div></div>
+<div id="reportOutput" aria-hidden="true"></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const $=id=>document.getElementById(id);const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFAULT_SUPABASE_CONFIG={url:'https://npsudloylivzpymqnlzs.supabase.co',key:'sb_publishable_8wJp6YaOMNER4ToZG5y4hg_IKC86g2Q'};
+let config=DEFAULT_SUPABASE_CONFIG,supabase=null,user=null,cloud=false,vehicles=[],activeId=null,currentUsername='';
+function usernameKey(name){return String(name||'').trim().toLocaleLowerCase('id-ID')}
+function localSave(){/* Semua perubahan kendaraan disimpan ke Supabase Cloud. */}
+function saveLocalRecords(){/* Semua perubahan catatan disimpan ke Supabase Cloud. */}
+async function enterUsername(){
+  const raw=$('usernameInput').value.trim().replace(/\s+/g,' ');
+  if(!raw){alert('Masukkan username terlebih dahulu.');return}
+  if(raw.length<2){alert('Username minimal 2 karakter.');return}
+  if(!supabase){alert('Koneksi Supabase belum siap. Periksa internet lalu muat ulang halaman.');return}
+  currentUsername=usernameKey(raw);
+  $('gateLogin').disabled=true;$('gateLogin').textContent='Menghubungkan...';
+  try{
+    const {data,error}=await supabase.from('vehicles').select('*').eq('username',currentUsername).order('created_at',{ascending:true});
+    if(error)throw error;
+    vehicles=data||[];activeId=vehicles[0]?.id||null;cloud=true;
+    $('loginGate').style.display='none';updateAuth();render();await loadRecords();subscribeUsername();
+  }catch(e){currentUsername='';vehicles=[];cloud=false;updateAuth();alert('Tidak dapat membuka garasi cloud: '+e.message+'\nPastikan SQL username sudah dijalankan di Supabase.');}
+  finally{$('gateLogin').disabled=false;$('gateLogin').textContent='Masuk Garasi'}
+}
+async function initCloud(){
+ try{
+  supabase=createClient(DEFAULT_SUPABASE_CONFIG.url,DEFAULT_SUPABASE_CONFIG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  const {error}=await supabase.from('vehicles').select('id').limit(1);
+  if(error)throw error;
+  cloud=true;$('cloudNotice').textContent='Terhubung ke Supabase Cloud. Setiap username memiliki garasi tersendiri dan dapat dibuka dari perangkat lain.';
+  $('syncPill').textContent='● SUPABASE CLOUD';
+ }catch(e){console.error(e);cloud=false;$('cloudNotice').textContent='Belum dapat terhubung ke Supabase Cloud: '+e.message;$('syncPill').textContent='● KONEKSI GAGAL';}
+ updateAuth();
+}
+async function loadCloud(){
+ if(!supabase||!currentUsername)return;
+ const owner=currentUsername;
+ const {data,error}=await supabase.from('vehicles').select('*').eq('username',owner).order('created_at',{ascending:true});
+ if(error){console.error(error);alert('Gagal membaca kendaraan: '+error.message);return}
+ if(currentUsername!==owner)return;
+ vehicles=data||[];activeId=vehicles.some(v=>v.id===activeId)?activeId:(vehicles[0]?.id||null);updateAuth();render();
+}
+async function syncUpsert(v){
+ if(!supabase||!currentUsername)throw new Error('Garasi cloud belum terbuka.');
+ const row={...v,username:currentUsername,user_id:null};
+ if(String(v.id).startsWith('sample-'))delete row.id;
+ const {data,error}=await supabase.from('vehicles').upsert(row).select().single();
+ if(error)throw error;
+ const idx=vehicles.findIndex(x=>x.id===v.id);if(idx>=0)vehicles[idx]=data;else vehicles.push(data);activeId=data.id;return data.id;
+}
+async function syncDelete(id){
+ if(!supabase||!currentUsername)throw new Error('Garasi cloud belum terbuka.');
+ const {error}=await supabase.from('vehicles').delete().eq('id',id).eq('username',currentUsername);if(error)throw error;
+ vehicles=vehicles.filter(v=>v.id!==id);if(activeId===id)activeId=vehicles[0]?.id||null;render();
+}
+function updateAuth(){
+ $('authStatus').textContent=currentUsername?'Username: '+currentUsername:'';
+ $('accountBtn').textContent=currentUsername?'Logout':'';$('accountBtn').style.display=currentUsername?'inline-block':'none';
+ $('syncPill').textContent=currentUsername?'● CLOUD: '+currentUsername:(cloud?'● SUPABASE CLOUD':'● KONEKSI GAGAL');
+ const loggedIn=!!currentUsername;$('appMain').classList.toggle('app-hidden',!loggedIn);$('loginGate').style.display=loggedIn?'none':'flex';
+}
+function logoutNow(){
+ if(realtimeChannel){supabase.removeChannel(realtimeChannel);realtimeChannel=null}
+ currentUsername='';vehicles=[];activeId=null;vehicleRecords=[];closeModal();$('usernameInput').value='';updateAuth();renderRecords();
+}
+function openAccountMenu(){
+ if(!currentUsername)return;
+ showModal('Keluar dari garasi',`<p class="muted">Sedang menggunakan username <b>${esc(currentUsername)}</b>.</p><p class="hint">Data tetap tersimpan di Supabase Cloud.</p><button class="btn danger full" id="logout">Logout</button>`);$('logout').onclick=logoutNow;
+}
+let realtimeChannel=null;
+function subscribeUsername(){
+ if(realtimeChannel){supabase.removeChannel(realtimeChannel);realtimeChannel=null}
+ if(!supabase||!currentUsername)return;
+ const owner=currentUsername;
+ realtimeChannel=supabase.channel('garage-'+owner)
+  .on('postgres_changes',{event:'*',schema:'public',table:'vehicles',filter:'username=eq.'+owner},()=>{if(currentUsername===owner)loadCloud()})
+  .on('postgres_changes',{event:'*',schema:'public',table:'vehicle_records',filter:'username=eq.'+owner},()=>{if(currentUsername===owner)loadRecords()})
+  .subscribe();
+}
+window.addEventListener('focus',()=>{if(currentUsername){loadCloud();loadRecords()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUsername){loadCloud();loadRecords();renderStatusGrid(vehicles.find(x=>x.id===activeId))}});window.addEventListener('focus',()=>renderStatusGrid(vehicles.find(x=>x.id===activeId)));setInterval(()=>{if(currentUsername)renderStatusGrid(vehicles.find(x=>x.id===activeId))},60000);
+$('accountBtn').onclick=openAccountMenu;$('gateLogin').onclick=enterUsername;
+$('usernameInput').addEventListener('keydown',e=>{if(e.key==='Enter')enterUsername()});
+function showModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+function imageAsSmallDataUrl(file,maxSide=720,quality=.72){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Foto tidak dapat dibaca.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Format foto tidak dapat dibuka.'));img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',quality))};img.src=reader.result};reader.readAsDataURL(file)})}
+
+const VEHICLE_CATALOG={
+  Mobil:{
+    "Toyota":["Agya","Ayla","Avanza","Veloz","Xenia","Kijang","Kijang Innova","Innova Zenix","Fortuner","Rush","Terios","Yaris","Vios","Corolla","Camry","Alphard","Vellfire","Calya","Raize","C-HR","Hilux","HiAce","Land Cruiser","Starlet","Soluna","Etios Valco","Sienta","Voxy","NAV1","86","GR86"],
+    "Honda":["Brio","Jazz","City","Civic","Accord","Mobilio","BR-V","HR-V","CR-V","WR-V","Freed","Stream","Odyssey","City Hatchback","Cielo","Estilo","Genio","Prelude","NSX"],
+    "Daihatsu":["Ayla","Sigra","Xenia","Terios","Sirion","Gran Max","Luxio","Rocky","Taruna","Feroza","Espass","Charade","Taft","Ceria","YRV"],
+    "Suzuki":["Karimun","Karimun Wagon R","APV","Ertiga","XL7","Carry","Futura","Katana","Jimny","Vitara","Escudo","Sidekick","Baleno","Swift","SX4","Splash","Ignis","S-Presso","Grand Vitara","Celerio"],
+    "Mitsubishi":["L300","T120SS","Kuda","Pajero Sport","Pajero","Xpander","Xpander Cross","Outlander Sport","Lancer","Galant","Mirage","Colt Diesel","Triton","Eclipse Cross","Xforce"],
+    "Nissan":["March","Juke","Livina","Grand Livina","Serena","X-Trail","Terra","Evalia","Teana","Latio","Datsun GO","Datsun GO+","Kicks","Magnite","Navara"],
+    "Mazda":["2","3","6","CX-3","CX-5","CX-7","CX-8","CX-9","Biante","Premacy","MPV","Familia","626","RX-8"],
+    "Hyundai":["Atoz","Getz","i10","Grand i10","i20","Accent","Avega","Elantra","Sonata","Tucson","Santa Fe","Stargazer","Creta","Palisade","Ioniq 5","Kona","H-1","Staria"],
+    "Kia":["Picanto","Rio","Carens","Carnival","Sportage","Sorento","Seltos","Sonet","EV6","Pregio","Visto"],
+    "Wuling":["Formo","Confero","Cortez","Almaz","Air ev","BinguoEV","Cloud EV"],
+    "Isuzu":["Panther","MU-X","D-Max","Elf","Traga","Faster","Gemini"],
+    "Chevrolet":["Spark","Aveo","Optra","Captiva","Spin","Trax","Trailblazer","Lova"],
+    "BMW":["Seri 3","Seri 5","Seri 7","X1","X3","X5","X7"],
+    "Mercedes-Benz":["A-Class","C-Class","E-Class","S-Class","GLA","GLC","GLE","V-Class"],
+    "Lainnya":["Model lainnya"]
+  },
+  Motor:{
+    "Honda":["Beat","Beat Street","Vario","Scoopy","Genio","Spacy","PCX","ADV 150","ADV 160","SH150i","Revo","Supra X","Supra Fit","Supra GTR","Blade","Karisma","Kharisma","Sonic 150R","CS1","CB150R","CBR150R","CBR250RR","Verza","Megapro","Tiger","Win","GL Pro","GL Max","Astrea","Grand","Prima","C70","ST125 Dax","Monkey","Forza"],
+    "Yamaha":["Mio","Mio J","Mio M3","Fino","X-Ride","Soul GT","Gear","FreeGo","Lexi","NMAX","Aerox","XMAX","Jupiter Z","Jupiter MX","Vega R","Vega ZR","Crypton","Force 1","F1ZR","RX-King","Vixion","Byson","R15","R25","MT-15","MT-25","YZF-R6","Scorpio","Jupiter Z1","Fazzio","Grand Filano"],
+    "Suzuki":["Nex","Address","Spin","Skydrive","Hayate","Burgman Street","Avenis","Satria FU"," satria 2 tak","Shogun","Smash","Arashi","Thunder","GSX-R150","GSX-S150","Gixxer","Inazuma","FXR","RC100","A100"],
+    "Kawasaki":["Ninja 150","Ninja 250","Ninja ZX-25R","Ninja ZX-6R","Ninja ZX-10R","KLX 150","KLX 230","D-Tracker","W175","W250","W800","Estrella","Kaze","KSR","Versys-X 250","Versys 650","Z250","Z900","Vulcan S"],
+    "Vespa":["LX","S","Primavera","Sprint","GTS","GTV","946","PX","Excel","Corsa","Exclusive"],
+    "TVS":["Dazz","Neo XR","Apache RTR 160","Apache RTR 200","NTorq","Rockz","Max"],
+    "KTM":["Duke 200","Duke 250","Duke 390","RC 200","RC 250","RC 390","Adventure 390"],
+    "Benelli":["Motobi 200","Patagonian Eagle","TNT 135","TNT 25","TNT 250","Leoncino"],
+    "Yamaha/Elektrik":["E-Vino"],
+    "Alva":["One","Cervo","N3"],
+    "Gesits":["G1","Raya"],
+    "Lainnya":["Model lainnya"]
+  }
+};
+const VEHICLE_CLASSES={
+ Mobil:["City car","LCGC","Hatchback","Sedan","MPV","SUV","Crossover","Pickup","Double cabin","Van / Minibus","Sport"],
+ Motor:["Matic","Bebek","Sport","Naked bike","Trail / Adventure","Cruiser","Touring","Skuter klasik","Motor listrik"]
+};
+const VEHICLE_COLORS=["Hitam","Putih","Silver","Abu-abu","Abu-abu metalik","Merah","Merah marun","Biru","Biru metalik","Cokelat","Emas","Hijau","Kuning","Oranye","Ungu","Krem","Bronze","Dua warna","Lainnya"];
+function optList(values,selected,placeholder){return `<option value="">${placeholder}</option>`+values.map(x=>`<option value="${esc(x)}" ${x===selected?'selected':''}>${esc(x)}</option>`).join('')}
+function formVehicle(v={}){
+ const type=v.type||'Motor', brand=v.brand||'', model=v.model||'';
+ const colors=VEHICLE_COLORS.includes(v.color)?v.color:(v.color?'Lainnya':'');
+ return `<div class="row"><div class="field"><label>Kendaraan</label><select id="fType">${optList(['Motor','Mobil'],type,'Pilih kendaraan')}</select></div><div class="field"><label>Jenis / kategori</label><select id="fClass">${optList(VEHICLE_CLASSES[type]||[],v.vehicle_class,'Pilih jenis')}</select></div></div>
+ <div class="row"><div class="field"><label>Merek</label><select id="fBrand">${optList(Object.keys(VEHICLE_CATALOG[type]||{}),brand,'Pilih merek')}</select></div><div class="field"><label>Model kendaraan</label><select id="fModel">${optList(VEHICLE_CATALOG[type]?.[brand]||[],model,'Pilih model')}</select></div></div>
+ <div class="field ${brand==='Lainnya'?'':'hidden'}" id="otherBrandWrap"><label>Nama merek lainnya</label><input id="fOtherBrand" value="${esc(brand==='Lainnya'?brand:'')}" placeholder="Ketik merek"></div>
+ <div class="field" id="otherModelWrap"><label>Model lain / nama model manual</label><input id="fOtherModel" value="${esc(model && !(VEHICLE_CATALOG[type]?.[brand]||[]).includes(model)?model:'')}" placeholder="Isi jika model belum tersedia"></div>
+ <div class="row"><div class="field"><label>Tahun kendaraan</label><input id="fYear" type="number" inputmode="numeric" min="1886" max="2100" step="1" value="${esc(v.year||'')}" placeholder="Ketik tahun, contoh: 2015"></div><div class="field"><label>Warna</label><select id="fColor">${optList(VEHICLE_COLORS,colors,'Pilih warna')}</select></div></div>
+ <div class="field ${colors==='Lainnya'?'':'hidden'}" id="otherColorWrap"><label>Nama warna</label><input id="fOtherColor" value="${esc(colors==='Lainnya'?v.color:'')}" placeholder="Contoh: abu-abu metalik"></div>
+ <div class="field"><label>Nama tampilan (bebas)</label><input id="fName" value="${esc(v.name||'')}" placeholder="Contoh: Agya untuk harian"></div>
+ <div class="row"><div class="field"><label>Nomor polisi</label><input id="fPlate" value="${esc(v.plate||'')}" placeholder="B 1234 ABC"></div><div class="field"><label>Odometer (km)</label><input id="fOdo" type="number" value="${esc(v.odometer||0)}"></div></div>
+ <div class="field"><label>Foto kendaraan (opsional)</label><input id="fPhoto" type="file" accept="image/*"></div><p class="hint">Foto ditampilkan dengan latar putih dan ukuran seragam. Jika tidak mengunggah foto, ilustrasi kendaraan akan ditampilkan.</p><p class="hint">Katalog berisi model yang umum dikenal di Indonesia hingga 2025. Jika belum ada, gunakan kolom model manual.</p><button class="btn full" id="saveVehicle">Simpan kendaraan</button>`;
+}
+function bindVehicleCatalog(v={}){
+ const type=$('fType'),brand=$('fBrand'),model=$('fModel'),color=$('fColor');
+ type.onchange=()=>{brand.innerHTML=optList(Object.keys(VEHICLE_CATALOG[type.value]||{}),'','Pilih merek');model.innerHTML=optList([],'','Pilih model');$('fClass').innerHTML=optList(VEHICLE_CLASSES[type.value]||[],'','Pilih jenis');$('otherBrandWrap').classList.add('hidden')};
+ brand.onchange=()=>{model.innerHTML=optList(VEHICLE_CATALOG[type.value]?.[brand.value]||[],'','Pilih model');$('otherBrandWrap').classList.toggle('hidden',brand.value!=='Lainnya')};
+ color.onchange=()=>$('otherColorWrap').classList.toggle('hidden',color.value!=='Lainnya');
+}
+function addOrEdit(v){showModal(v?'Edit kendaraan':'Tambah kendaraan',formVehicle(v||{}));bindVehicleCatalog(v||{});$('saveVehicle').onclick=async()=>{
+let brand=$('fBrand').value==='Lainnya'?$('fOtherBrand').value.trim():$('fBrand').value;
+let model=$('fOtherModel').value.trim()||$('fModel').value;
+let color=$('fColor').value==='Lainnya'?$('fOtherColor').value.trim():$('fColor').value;
+let name=$('fName').value.trim()||`${brand} ${model}`.trim();if(!name){alert('Pilih atau isi merek dan model kendaraan.');return}
+const yearText=$('fYear').value.trim();const year=yearText===''?null:Number(yearText);if(year!==null&&(!Number.isInteger(year)||year<1886||year>2100)){alert('Tahun kendaraan harus berupa angka tahun yang valid (1886–2100).');$('fYear').focus();return}
+let obj={...(v||{}),type:$('fType').value,vehicle_class:$('fClass').value,year,brand,model,name,color,plate:$('fPlate').value.trim(),odometer:Number($('fOdo').value)||0,photo_url:v?.photo_url||''};let file=$('fPhoto').files[0];if(file){if(file.size>12*1024*1024){alert('Ukuran foto maksimal 12 MB sebelum dikompres.');return}try{obj.photo_url=await imageAsSmallDataUrl(file)}catch(e){alert(e.message);return}}
+if(!obj.id)obj.id=crypto.randomUUID();try{activeId=await syncUpsert(obj);closeModal();render()}catch(e){alert('Gagal menyimpan ke cloud: '+e.message)} }}
+$('addVehicle').onclick=()=>addOrEdit();
+$('editVehicle').onclick=()=>{let v=vehicles.find(x=>x.id===activeId);if(v)addOrEdit(v)};
+$('deleteVehicle').onclick=async()=>{if(!activeId)return;if(confirm('Hapus kendaraan ini?')){try{await syncDelete(activeId)}catch(e){alert(e.message)}}};
+
+$('updateOdoBtn').onclick=()=>{
+ const v=vehicles.find(x=>x.id===activeId);if(!v){alert('Pilih kendaraan terlebih dahulu.');return}
+ showModal('Update odometer',`<p class="hint">Odometer terakhir: <b>${Number(v.odometer||0).toLocaleString('id-ID')} km</b></p><div class="field"><label>Odometer terbaru (km)</label><input id="newOdo" type="number" min="0" value="${Number(v.odometer||0)}"></div><div class="field"><label>Tanggal pembaruan</label><input id="odoDate" type="date" value="${localDate()}"></div><button class="btn full" id="saveOdo">Simpan odometer</button>`);
+ $('saveOdo').onclick=async()=>{const km=Number($('newOdo').value),date=$('odoDate').value||localDate();if(!Number.isFinite(km)||km<Number(v.odometer||0)){alert('Odometer baru tidak boleh lebih kecil dari angka sebelumnya.');return}const btn=$('saveOdo');btn.disabled=true;btn.textContent='Menyimpan...';try{const updated={...v,odometer:km};await syncUpsert(updated);const {error}=await supabase.from('vehicle_records').insert({id:crypto.randomUUID(),username:currentUsername,user_id:null,vehicle_id:v.id,record_type:'Odometer',title:'Pembaruan odometer',record_date:date,odometer:km,cost:0,due_date:null,notes:'Update odometer',file_data:null,file_name:null});if(error)throw error;closeModal();render();await loadRecords()}catch(e){btn.disabled=false;btn.textContent='Simpan odometer';alert('Gagal menyimpan odometer: '+e.message)}};
+};
+
+let vehicleRecords=[];
+let recordsLoadToken=0;
+const money=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const dateFmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'—';
+async function loadRecords(){
+  const v=vehicles.find(x=>x.id===activeId);
+  const owner=currentUsername, vehicleId=v?.id, token=++recordsLoadToken;
+  $('recordsVehicleName').textContent=v?v.name:'—';
+  vehicleRecords=[];
+  renderRecords(); // Kosongkan tampilan lama segera saat kendaraan berganti.
+  if(!v||!cloud||!supabase||!owner)return;
+  const {data,error}=await supabase.from('vehicle_records').select('*').eq('username',owner).eq('vehicle_id',vehicleId).order('record_date',{ascending:false}).order('created_at',{ascending:false});
+  // Abaikan respons lama agar hasil fetch sebelumnya tidak menimpa perubahan terbaru.
+  if(token!==recordsLoadToken||owner!==currentUsername||vehicleId!==activeId)return;
+  if(error){console.error(error);alert('Gagal memuat riwayat kendaraan: '+error.message);renderRecords();return}
+  vehicleRecords=data||[];
+  renderRecords();
+}
+function addMonths(dateText,months){const d=new Date(dateText+'T00:00:00');const day=d.getDate();d.setMonth(d.getMonth()+months);if(d.getDate()<day)d.setDate(0);return d}function localDateFromDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function getStatus(dueDate,warningDays=30){
+ if(!dueDate)return {label:'BELUM ADA DATA',cls:'st-na',desc:'Tanggal belum diisi'};
+ const today=localDate();const diff=Math.ceil((new Date(dueDate+'T00:00:00')-new Date(today+'T00:00:00'))/86400000);
+ if(diff<0)return {label:'TERLAMBAT',cls:'st-bad',desc:`Terlambat ${Math.abs(diff)} hari`};
+ if(diff<=warningDays)return {label:'SEGERA JATUH TEMPO',cls:'st-warn',desc:diff===0?'Jatuh tempo hari ini':`${diff} hari lagi`};
+ return {label:'AMAN',cls:'st-safe',desc:`${diff} hari lagi`};
+}
+function statusCard(name,desc,status){return `<div class="status-card"><b>${name}</b><small>${desc}</small><span class="status-pill ${status.cls}">${status.label}</span><small>${status.desc}</small></div>`}
+function renderStatusGrid(v){
+ const grid=$('statusGrid');if(!grid)return;if(!v){grid.innerHTML='';return}
+ const dueRecords=vehicleRecords.filter(r=>r.due_date).sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date)));
+ const findRec=(pattern)=>vehicleRecords.filter(r=>pattern.test((r.record_type||'')+' '+(r.title||''))).sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||''))||String(b.created_at||'').localeCompare(String(a.created_at||'')))[0];
+ const tax=findRec(/pajak/i),stnk=findRec(/stnk/i),emission=findRec(/uji\s*emisi|emisi/i),tire=findRec(/ban|tire/i);
+ const docs=vehicleRecords.filter(r=>r.record_type==='Dokumen');
+ const service=vehicleRecords.filter(r=>['Servis','Oli'].includes(r.record_type)).sort((a,b)=>String(b.record_date).localeCompare(String(a.record_date)))[0];
+ let serviceStatus={label:'BELUM ADA DATA',cls:'st-na',desc:'Catat servis terakhir'};
+ if(service){
+   const dueDate=addMonths(service.record_date,6);const dueKm=Number(service.odometer||0)+10000;const kmLeft=dueKm-Number(v.odometer||0);const daysLeft=Math.ceil((dueDate-new Date(localDate()+'T00:00:00'))/86400000);
+   if(kmLeft<=0||daysLeft<=0)serviceStatus={label:'TERLAMBAT',cls:'st-bad',desc:kmLeft<=0&&daysLeft<=0?'Batas 10.000 km dan 6 bulan terlewati':kmLeft<=0?'Batas 10.000 km terlewati':'Batas 6 bulan terlewati'};
+   else if(kmLeft<=1000||daysLeft<=30)serviceStatus={label:'SEGERA JATUH TEMPO',cls:'st-warn',desc:`Sisa ${kmLeft.toLocaleString('id-ID')} km / ${daysLeft} hari`};
+   else serviceStatus={label:'AMAN',cls:'st-safe',desc:`Sisa ${kmLeft.toLocaleString('id-ID')} km / ${daysLeft} hari`};
+ }
+ const odoStatus=Number(v.odometer||0)>0?{label:'TERCATAT',cls:'st-safe',desc:'Odometer sudah diperbarui'}:{label:'BELUM ADA DATA',cls:'st-na',desc:'Masukkan odometer terkini'};
+ const taxStatus=tax?getStatus(tax.due_date,30):{label:'BELUM ADA DATA',cls:'st-na',desc:'Catat pembayaran pajak tahunan'};
+ const stnkStatus=stnk?getStatus(stnk.due_date,30):{label:'BELUM ADA DATA',cls:'st-na',desc:'Catat perpanjangan STNK 5 tahunan'};
+ const emissionStatus=emission?getStatus(emission.due_date,30):{label:'BELUM ADA DATA',cls:'st-na',desc:'Catat tanggal uji emisi'};
+ const tireStatus=tire?getStatus(tire.due_date,90):{label:'BELUM ADA DATA',cls:'st-na',desc:'Catat tanggal ganti ban'};
+ const docStatus=docs.length?{label:'TERCATAT',cls:'st-safe',desc:`${docs.length} dokumen tersimpan`}:{label:'BELUM ADA DATA',cls:'st-na',desc:'Belum ada dokumen'};
+ const expenseCount=vehicleRecords.filter(r=>Number(r.cost||0)>0).length;
+ const expenseStatus=expenseCount?{label:'TERCATAT',cls:'st-safe',desc:`${expenseCount} transaksi tersimpan`}:{label:'BELUM ADA DATA',cls:'st-na',desc:'Belum ada transaksi'};
+ grid.innerHTML=[statusCard('Odometer',`${Number(v.odometer||0).toLocaleString('id-ID')} km`,odoStatus),statusCard('Servis berkala','10.000 km / 6 bulan, mana lebih dulu',serviceStatus),statusCard('Uji emisi','Berlaku 12 bulan • peringatan H-30',emissionStatus),statusCard('Ban kendaraan','Masa 5 tahun • peringatan H-90',tireStatus),statusCard('Pajak tahunan','Peringatan H-30',taxStatus),statusCard('STNK 5 tahunan','Peringatan H-30',stnkStatus),statusCard('Dokumen kendaraan',`${docs.length} file`,docStatus),statusCard('Pengeluaran kendaraan','Riwayat biaya',expenseStatus)].join('');
+}
+function renderRecords(){
+ const services=vehicleRecords.filter(r=>['Servis','Oli'].includes(r.record_type));
+ const odometers=vehicleRecords.filter(r=>r.record_type==='Odometer').sort((a,b)=>String(b.record_date).localeCompare(String(a.record_date)));
+ const reminders=vehicleRecords.filter(r=>r.due_date).sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date)));
+ const expenses=vehicleRecords.filter(r=>Number(r.cost||0)>0);
+ const docs=vehicleRecords.filter(r=>r.record_type==='Dokumen');
+ $('odometerRecords').innerHTML=odometers.length?odometers.map(r=>`<div class="p2item"><strong>${Number(r.odometer||0).toLocaleString('id-ID')} km</strong><small>${dateFmt(r.record_date)}${r.notes?' • '+esc(r.notes):''}</small></div>`).join(''):'<div class="p2empty">Belum ada pembaruan odometer.</div>';
+ $('serviceRecords').innerHTML=services.length?services.map(recordCard).join(''):'<div class="p2empty">Belum ada riwayat servis atau oli.</div>';
+ $('reminderRecords').innerHTML=reminders.length?reminders.map(r=>{const st=getStatus(r.due_date,30);return `<div class="p2item"><strong>${esc(r.title)}</strong><small class="${st.cls==='st-bad'?'due':'safe'}">${st.label}: ${dateFmt(r.due_date)} (${st.desc})</small><small>${esc(r.notes||'')}</small>${recordActions(r)}</div>`}).join(''):'<div class="p2empty">Belum ada pengingat pajak atau perawatan.</div>';
+ const total=expenses.reduce((s,r)=>s+Number(r.cost||0),0);
+ $('expenseSummary').innerHTML=`<strong style="font-size:20px">${money(total)}</strong><small class="hint">Total pengeluaran tercatat untuk kendaraan ini</small>`;
+ $('expenseRecords').innerHTML=expenses.length?expenses.map(r=>`<div class="p2item"><strong>${esc(r.title)} — ${money(r.cost)}</strong><small>${dateFmt(r.record_date)} • ${esc(r.record_type)}${r.odometer?` • ${Number(r.odometer).toLocaleString('id-ID')} km`:''}</small>${recordActions(r)}</div>`).join(''):'<div class="p2empty">Belum ada pengeluaran.</div>';
+ $('documentRecords').innerHTML=docs.length?docs.map(r=>`<div class="p2item"><strong>📎 ${esc(r.title)}</strong><small>${dateFmt(r.record_date)} • Dokumen privat</small><div class="actions"><button class="btn secondary small" data-open-doc="${esc(r.id)}">Buka</button><button class="btn danger small" data-delete-record="${esc(r.id)}">Hapus</button></div></div>`).join(''):'<div class="p2empty">Belum ada dokumen.</div>';
+ document.querySelectorAll('[data-delete-record]').forEach(b=>b.onclick=()=>deleteRecord(b.dataset.deleteRecord));
+ document.querySelectorAll('[data-open-doc]').forEach(b=>b.onclick=()=>openDocument(b.dataset.openDoc));
+ const v=vehicles.find(x=>x.id===activeId);renderStatusGrid(v);
+}
+function recordCard(r){
+  const detail=[dateFmt(r.record_date),r.odometer?`${Number(r.odometer).toLocaleString('id-ID')} km`:null,r.cost?money(r.cost):null].filter(Boolean).join(' • ');
+  return `<div class="p2item"><strong>${esc(r.title)}</strong><small>${detail||'Tidak ada detail tambahan'}</small>${r.notes?`<small>${esc(r.notes)}</small>`:''}${recordActions(r)}</div>`;
+}
+function recordActions(r){return `<div class="actions"><button class="btn danger small" data-delete-record="${esc(r.id)}">Hapus</button></div>`}
+function recordForm(){
+ return `<div class="field"><label>Jenis catatan</label><select id="rType"><option>Servis</option><option>Oli</option><option>Uji Emisi</option><option>Ban</option><option>Pajak</option><option>STNK</option><option>BBM</option><option>Suku cadang</option><option>Lainnya</option><option>Dokumen</option></select></div>
+ <div class="field"><label>Judul / keterangan</label><input id="rTitle" placeholder="Contoh: Ganti oli mesin / Pajak tahunan / STNK"></div>
+ <div class="row"><div class="field"><label>Tanggal</label><input id="rDate" type="date" value="${localDate()}"></div><div class="field"><label>Odometer (km)</label><input id="rOdo" type="number" min="0" placeholder="Opsional"></div></div>
+ <div class="row"><div class="field"><label>Biaya (Rp)</label><input id="rCost" type="number" min="0" placeholder="0"></div><div class="field" id="dueField"><label>Tanggal pengingat / jatuh tempo</label><input id="rDue" type="date"></div></div>
+ <div class="field"><label>Catatan tambahan</label><input id="rNotes" placeholder="Bengkel, rincian, atau catatan"></div>
+ <div class="field" id="docFileWrap"><label>File dokumen (PDF/JPG/PNG, maksimal 2 MB)</label><input id="rFile" type="file" accept=".pdf,image/jpeg,image/png"></div>
+ <p class="hint">Tanggal pengingat dihitung otomatis dari tanggal catatan: Uji Emisi dan Pajak 1 tahun; Ban dan STNK 5 tahun. Tidak perlu mengisi tanggal pengingat.</p><button class="btn full" id="saveRecord">Simpan catatan</button>`;
+}
+$('addRecord').onclick=()=>{
+ const v=vehicles.find(x=>x.id===activeId);
+ if(!v){alert('Pilih kendaraan terlebih dahulu.');return}
+ if(!currentUsername){alert('Masukkan username terlebih dahulu.');return}
+ showModal('Tambah riwayat / pengingat',recordForm());
+ const updateRecordTypeFields=()=>{const type=$('rType').value;const autoDue=['Uji Emisi','Ban','Pajak','STNK'].includes(type);$('docFileWrap').classList.toggle('hidden',type!=='Dokumen');$('dueField').classList.toggle('hidden',autoDue);$('rDue').disabled=autoDue;if(autoDue)$('rDue').value=''};
+ $('rType').onchange=updateRecordTypeFields;
+ $('docFileWrap').classList.add('hidden');updateRecordTypeFields();
+ $('saveRecord').onclick=async()=>{
+   const type=$('rType').value,title=$('rTitle').value.trim(),file=$('rFile').files[0];
+   if(!title){alert('Isi judul atau keterangan.');return}
+   if(type==='Dokumen'&&!file){alert('Pilih file dokumen.');return}
+   if(file&&file.size>2*1024*1024){alert('Ukuran dokumen maksimal 2 MB.');return}
+   const btn=$('saveRecord');btn.disabled=true;btn.textContent='Menyimpan...';
+   try{
+     let file_data=null,file_name=null;
+     if(file){file_data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('File tidak dapat dibaca.'));reader.readAsDataURL(file)});file_name=file.name}
+     const recordDate=$('rDate').value||localDate();let dueDate=$('rDue').value||null;const automaticPeriods={'Uji Emisi':12,'Pajak':12,'Ban':60,'STNK':60};if(Object.prototype.hasOwnProperty.call(automaticPeriods,type))dueDate=localDateFromDate(addMonths(recordDate,automaticPeriods[type]));const row={id:crypto.randomUUID(),vehicle_id:v.id,record_type:type,title,record_date:recordDate,odometer:$('rOdo').value?Number($('rOdo').value):null,cost:$('rCost').value?Number($('rCost').value):0,due_date:dueDate,notes:$('rNotes').value.trim(),file_data,file_name};
+     row.username=currentUsername;row.user_id=null;
+     const {data:saved,error}=await supabase.from('vehicle_records').insert(row).select('*').single();if(error)throw error;
+     // Terapapkan hasil simpan ke layar saat itu juga; tidak perlu menunggu fetch berikutnya.
+     vehicleRecords=[saved,...vehicleRecords.filter(r=>r.id!==saved.id)].sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||''))||String(b.created_at||'').localeCompare(String(a.created_at||'')));
+     recordsLoadToken++;closeModal();renderRecords();
+   }catch(e){
+     btn.disabled=false;btn.textContent='Simpan catatan';
+     alert('Gagal menyimpan catatan di browser: '+e.message);
+   }
+ };
+};
+async function deleteRecord(id){
+ const r=vehicleRecords.find(x=>x.id===id);if(!r)return;
+ if(!confirm('Hapus catatan ini?'))return;
+ // Hapus dari tampilan lebih dulu agar kartu status langsung dihitung ulang.
+ const previous=[...vehicleRecords];
+ vehicleRecords=vehicleRecords.filter(x=>x.id!==id);recordsLoadToken++;renderRecords();
+ try{
+   const {error}=await supabase.from('vehicle_records').delete().eq('id',id).eq('username',currentUsername);
+   if(error)throw error;
+ }catch(e){
+   vehicleRecords=previous;renderRecords();
+   alert('Gagal menghapus catatan: '+e.message);
+ }
+}
+async function openDocument(id){
+ const r=vehicleRecords.find(x=>x.id===id);if(!r)return;
+ if(r.file_data){const a=document.createElement('a');a.href=r.file_data;a.download=r.file_name||'dokumen-kendaraan';a.target='_blank';a.click();return}
+ if(!r.file_path)return;
+ const {data,error}=await supabase.storage.from('vehicle-documents').createSignedUrl(r.file_path,300);
+ if(error){alert('Dokumen tidak dapat dibuka: '+error.message);return}
+ window.open(data.signedUrl,'_blank','noopener');
+}
+
+
+function rpEsc(v){return esc(v??'—')}
+function rpDate(s){return s?dateFmt(s):'—'}
+function rpStatus(due,days=30){const st=getStatus(due,days);return {label:st.label,cls:st.cls==='st-safe'?'rp-safe':st.cls==='st-warn'?'rp-warn':st.cls==='st-bad'?'rp-bad':'rp-na',desc:st.desc}}
+function rpTable(headers,rows){return `<table class="rp-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="rp-empty">Belum ada data</td></tr>`}</tbody></table>`}
+function rpStatusList(v,recs){const pick=pat=>recs.filter(r=>pat.test((r.record_type||'')+' '+(r.title||''))).sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')))[0];const service=recs.filter(r=>['Servis','Oli'].includes(r.record_type)).sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')))[0];let ss={label:'BELUM ADA DATA',cls:'rp-na',desc:'Belum ada catatan servis'};if(service){const kmLeft=Number(service.odometer||0)+10000-Number(v.odometer||0),daysLeft=Math.ceil((addMonths(service.record_date,6)-new Date(localDate()+'T00:00:00'))/86400000);ss=kmLeft<=0||daysLeft<=0?{label:'TERLAMBAT',cls:'rp-bad',desc:'Jadwal servis terlewati'}:kmLeft<=1000||daysLeft<=30?{label:'SEGERA JATUH TEMPO',cls:'rp-warn',desc:`Sisa ${kmLeft.toLocaleString('id-ID')} km / ${daysLeft} hari`}:{label:'AMAN',cls:'rp-safe',desc:`Sisa ${kmLeft.toLocaleString('id-ID')} km / ${daysLeft} hari`}}
+const items=[['Pajak Tahunan',pick(/pajak/i),30],['STNK 5 Tahunan',pick(/stnk/i),30],['Servis Berkala',service,null],['Ban Kendaraan',pick(/ban|tire/i),90],['Uji Emisi',pick(/uji\s*emisi|emisi/i),30]];
+return items.map(([name,r,days])=>{const st=name==='Servis Berkala'?ss:r?rpStatus(r.due_date,days||30):{label:'BELUM ADA DATA',cls:'rp-na',desc:'Belum ada data'};return `<div class="rp-status"><div><b>${name}</b><small>${r?.due_date?'Jatuh tempo: '+rpDate(r.due_date):st.desc}</small></div><span class="rp-pill ${st.cls}">${st.label}</span></div>`}).join('')}
+function buildReportPage(v,recs,sections){
+const services=recs.filter(r=>['Servis','Oli'].includes(r.record_type)).sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')));
+const odos=recs.filter(r=>r.record_type==='Odometer').sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')));
+const reminders=recs.filter(r=>r.due_date).sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date)));
+const expenses=recs.filter(r=>Number(r.cost||0)>0).sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')));
+const docs=recs.filter(r=>r.record_type==='Dokumen');const total=expenses.reduce((a,r)=>a+Number(r.cost||0),0);const dateText=new Date().toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'});
+const section=(key,html)=>sections.includes(key)?html:'';
+const odoTable=rpTable(['Tanggal','Kilometer'],odos.map(r=>[rpDate(r.record_date),Number(r.odometer||0).toLocaleString('id-ID')+' km']));
+const serviceTable=rpTable(['Tanggal','Kilometer','Pekerjaan','Biaya'],services.map(r=>[rpDate(r.record_date),r.odometer?Number(r.odometer).toLocaleString('id-ID')+' km':'—',rpEsc(r.title),money(r.cost)]));
+let middle='';
+if(sections.includes('service')&&sections.includes('odo')) middle=`<div class="rp-two"><div class="rp-box"><div class="rp-box-title">🔧 Riwayat Servis & Penggantian Oli</div>${serviceTable}</div><div class="rp-box"><div class="rp-box-title">◉ Riwayat Odometer</div>${odoTable}</div></div>`;
+else if(sections.includes('service')) middle=`<div class="rp-full rp-box"><div class="rp-box-title">🔧 Riwayat Servis & Penggantian Oli</div>${serviceTable}</div>`;
+else if(sections.includes('odo')) middle=`<div class="rp-full rp-box"><div class="rp-box-title">◉ Riwayat Odometer</div>${rpTable(['Tanggal','Kilometer','Keterangan'],odos.map(r=>[rpDate(r.record_date),Number(r.odometer||0).toLocaleString('id-ID')+' km',rpEsc(r.notes||r.title)]))}</div>`;
+let bottom='';
+if(sections.includes('expenses')&&sections.includes('documents')) bottom=`<div class="rp-two"><div class="rp-box"><div class="rp-box-title">▣ Riwayat Pengeluaran</div>${rpTable(['Tanggal','Keterangan','Jumlah'],expenses.map(r=>[rpDate(r.record_date),rpEsc(r.title),money(r.cost)]).concat([[`<b>Total Pengeluaran</b>`,'',`<b>${money(total)}</b>`]]))}</div><div class="rp-box"><div class="rp-box-title">▰ Dokumen Kendaraan</div>${rpTable(['Nama Dokumen','Tanggal Upload'],docs.map(r=>[rpEsc(r.title),rpDate(r.record_date)]))}</div></div>`;
+else if(sections.includes('expenses')) bottom=`<div class="rp-full rp-box"><div class="rp-box-title">▣ Riwayat Pengeluaran</div>${rpTable(['Tanggal','Keterangan','Jumlah'],expenses.map(r=>[rpDate(r.record_date),rpEsc(r.title),money(r.cost)]).concat([[`<b>Total Pengeluaran</b>`,'',`<b>${money(total)}</b>`]]))}</div>`;
+else if(sections.includes('documents')) bottom=`<div class="rp-full rp-box"><div class="rp-box-title">▰ Dokumen Kendaraan</div>${rpTable(['Nama Dokumen','Tanggal Upload'],docs.map(r=>[rpEsc(r.title),rpDate(r.record_date)]))}</div>`;
+return `<article class="report-page"><div class="rp-header"><div class="rp-logo">⌂</div><div><div class="rp-brand">Garasi Kendaraan</div><div class="rp-tag">Kelola Kendaraan, Lebih Terawat</div></div><div class="rp-date">▣ Laporan Dicetak Pada:<br>${dateText} WIB</div></div>
+${sections.includes('profile')?`<div class="rp-grid"><div class="rp-photo">${v.photo_url?`<img crossorigin="anonymous" src="${esc(v.photo_url)}" alt="Foto kendaraan">`:`<div style="font-size:64px;color:#7d8b9c">🚘</div>`}</div><div class="rp-box"><div class="rp-box-title">🚘 Profil Kendaraan</div><div class="rp-body">${[['Merek',v.brand],['Tipe',v.model||v.name],['Tahun',v.year],['Warna',v.color],['No. Polisi',v.plate],['Jenis',v.type]].map(([a,b])=>`<div class="rp-profile-row"><span>${a}</span><b>:</b><span>${rpEsc(b||'—')}</span></div>`).join('')}</div></div></div>`:''}
+${middle}
+${section('reminders',`<div class="rp-box rp-reminders"><div class="rp-box-title">♟ Daftar Pengingat & Tanggal Jatuh Tempo</div>${rpTable(['Jenis','Tanggal Jatuh Tempo','Status','Keterangan'],reminders.map(r=>{const st=rpStatus(r.due_date,30);return [rpEsc(r.record_type+' — '+r.title),rpDate(r.due_date),`<span class="rp-pill ${st.cls}">${st.label}</span>`,rpEsc(r.notes||'—')]}) )}</div>`)}
+${bottom}
+${section('note',`<div class="rp-bottom"><div class="rp-note"><b>💡 Catatan</b><br>Lakukan servis rutin sesuai jadwal untuk menjaga performa kendaraan dan keselamatan berkendara.</div><div class="rp-sign">Selamat Berkendara!</div></div>`)}
+<div class="rp-footer"><div class="rp-footer-center">🚘 Dibuat oleh Sendy&nbsp; | &nbsp;Garasi Kendaraan<br><small>© 2027 Garasi Kendaraan</small></div></div></article>`}
+
+$('openReport').onclick=()=>{if(!vehicles.length){alert('Belum ada kendaraan untuk dibuat laporan.');return}$('reportModal').classList.add('show')};$('closeReport').onclick=()=>$('reportModal').classList.remove('show');$('reportModal').addEventListener('click',e=>{if(e.target===$('reportModal'))$('reportModal').classList.remove('show')});
+$('generateReport').onclick=async()=>{const btn=$('generateReport'),scope=$('reportScope').value,format=document.querySelector('input[name="reportFormat"]:checked').value,sections=[...document.querySelectorAll('.report-checks input:checked')].map(x=>x.value);if(!sections.length){alert('Pilih minimal satu bagian laporan.');return}const chosen=scope==='all'?vehicles:[vehicles.find(v=>v.id===activeId)].filter(Boolean);if(!chosen.length){alert('Pilih kendaraan terlebih dahulu.');return}btn.disabled=true;btn.textContent='Menyiapkan laporan...';try{let allRecords=vehicleRecords;if(scope==='all'){const ids=chosen.map(v=>v.id);const {data,error}=await supabase.from('vehicle_records').select('*').eq('username',currentUsername).in('vehicle_id',ids).order('record_date',{ascending:false});if(error)throw error;allRecords=data||[]}const out=$('reportOutput');out.innerHTML=chosen.map(v=>buildReportPage(v,allRecords.filter(r=>r.vehicle_id===v.id),sections)).join('');await Promise.all([...out.querySelectorAll('img')].map(im=>im.complete?Promise.resolve():new Promise(res=>{im.onload=res;im.onerror=res;setTimeout(res,5000)})));$('reportModal').classList.remove('show');if(format==='pdf'){const w=window.open('','_blank');if(!w)throw new Error('Izinkan pop-up untuk menyimpan PDF.');w.document.write('<!doctype html><html><head><title>Garasi Kendaraan - Laporan</title><style>@page{size:A4;margin:0}body{margin:0}'+document.querySelector('style').textContent+'</style></head><body>'+out.innerHTML+'</body></html>');w.document.close();w.onload=()=>setTimeout(()=>w.print(),500)}else{if(!window.html2canvas){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Library gambar tidak dapat dimuat. Periksa koneksi internet.'));document.head.appendChild(sc)})}for(let i=0;i<chosen.length;i++){const page=out.querySelectorAll('.report-page')[i];const canvas=await window.html2canvas(page,{scale:2,backgroundColor:'#ffffff',useCORS:true});const a=document.createElement('a');a.download=`Laporan-${String(chosen[i].plate||chosen[i].name).replace(/[^a-z0-9-_]/gi,'-')}.png`;a.href=canvas.toDataURL('image/png');a.click();await new Promise(r=>setTimeout(r,350))}}}catch(e){alert('Laporan belum berhasil dibuat: '+e.message)}finally{btn.disabled=false;btn.textContent='Buat laporan'}};
+
+function fallbackVehicleSvg(type,color){
+ const paint=({'putih':'#e8edf1','hitam':'#242a31','merah':'#b92d35','biru':'#326a9e','abu':'#858d95','silver':'#aeb6bd','kuning':'#e5b735'}[String(color||'').toLowerCase()]||'#71808d');
+ if(type==='Motor')return `<svg viewBox="0 0 640 300" role="img" aria-label="Ilustrasi sepeda motor"><rect width="640" height="300" fill="#fff"/><ellipse cx="320" cy="250" rx="210" ry="13" fill="#e8edf1"/><g stroke="#202a33" stroke-width="10" fill="none"><circle cx="190" cy="220" r="58"/><circle cx="445" cy="220" r="58"/></g><g fill="${paint}" stroke="#29343e" stroke-width="5" stroke-linejoin="round"><path d="M190 218 L260 151 L345 155 L405 213 L360 220 L310 180 L250 218 Z"/><path d="M260 151 Q275 105 340 119 L376 151 L345 165 L285 165 Z"/><path d="M278 117 L350 117 L365 137 L286 137 Z"/><path d="M390 205 L435 183 L465 196 L450 211 Z"/><path d="M232 153 L214 135 L245 130 L267 150 Z"/></g><path d="M315 158 L365 205 M260 151 L190 220 M365 205 L445 220" stroke="#596674" stroke-width="9" fill="none"/><path d="M390 125 L420 110 L432 116" stroke="#202a33" stroke-width="7" fill="none"/><circle cx="190" cy="220" r="12" fill="#aeb8c2"/><circle cx="445" cy="220" r="12" fill="#aeb8c2"/></svg>`;
+ return `<svg viewBox="0 0 640 300" role="img" aria-label="Ilustrasi mobil"><rect width="640" height="300" fill="#fff"/><ellipse cx="320" cy="247" rx="225" ry="14" fill="#e8edf1"/><g stroke="#26323d" stroke-width="5" stroke-linejoin="round"><path d="M102 205 L126 157 Q139 139 183 132 L245 82 Q263 68 295 68 L405 68 Q431 70 453 94 L510 151 Q536 160 548 184 L554 219 L92 219 Z" fill="${paint}"/><path d="M191 132 L250 87 Q264 78 291 78 L395 78 Q418 80 436 101 L466 139 Z" fill="#b9d0df"/><path d="M319 79 L319 139 M180 142 L467 142" fill="none" stroke="#667784" stroke-width="4"/><path d="M103 190 L145 185 L147 207 L100 207 Z M504 184 L543 190 L546 208 L502 208 Z" fill="#f4e4a2"/><path d="M150 219 A43 43 0 0 0 236 219 M402 219 A43 43 0 0 0 488 219" fill="#fff" stroke="#26323d" stroke-width="5"/><circle cx="193" cy="219" r="28" fill="#202830"/><circle cx="193" cy="219" r="13" fill="#aeb8c2"/><circle cx="445" cy="219" r="28" fill="#202830"/><circle cx="445" cy="219" r="13" fill="#aeb8c2"/></g></svg>`;
+}
+function render(){
+ if(!vehicles.length){$('vehicleList').innerHTML='<div class="empty">Belum ada kendaraan.<br>Tekan + Tambah untuk memulai.</div>';activeId=null}else{$('vehicleList').innerHTML=vehicles.map(v=>`<button class="vehicle-item ${v.id===activeId?'active':''}" data-id="${esc(v.id)}"><div class="thumb">${v.photo_url?`<img src="${esc(v.photo_url)}" alt="Foto ${esc(v.name)}">`:fallbackVehicleSvg(v.type,v.color)}</div><div><div class="vname">${esc(v.name)}</div><div class="vsub">${esc(v.type)} • ${esc(v.plate||'Belum ada plat')}</div></div></button>`).join('');document.querySelectorAll('.vehicle-item[data-id]').forEach(b=>b.onclick=()=>{activeId=b.dataset.id;render();loadRecords()})}
+ const v=vehicles.find(x=>x.id===activeId);$('odoHero').textContent=v?Number(v.odometer||0).toLocaleString('id-ID')+' km':'0 km';$('vehicleHero').textContent=v?`${v.name} • ${v.plate||'Plat belum diisi'}`:'Belum ada kendaraan';$('dType').textContent=v?.type||'—';$('dYear').textContent=v?.year||'—';$('dColor').textContent=v?.color||'—';$('dPlate').textContent=v?.plate||'—';$('vehiclePicture').innerHTML=v?.photo_url?`<img src="${esc(v.photo_url)}" alt="Foto ${esc(v.name)}">`:fallbackVehicleSvg(v?.type||'Mobil',v?.color||'');$('updateOdoBtn').disabled=!v;renderStatusGrid(v);
+}
+cloud=false;vehicles=[];activeId=null;currentUsername='';updateAuth();renderRecords();await initCloud();
+</script></body></html>
